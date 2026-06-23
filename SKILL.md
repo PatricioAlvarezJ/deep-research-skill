@@ -30,7 +30,7 @@ If the user specifies a level that doesn't match the complexity of their request
 
 ### Level 3 (High) - Academic / Deep Dive
 - **Target:** Complex architectural decisions, exhaustive comparisons, academic-level research.
-- **Search Strategy:** Broad Exploration followed by Deep Dive. Use 10+ sources. Download and parse PDFs if found. If the environment supports it (e.g., `Task` tool), launch sub-agents in parallel to research different sub-topics.
+- **Search Strategy:** Broad Exploration followed by Deep Dive. Use 10+ sources when possible. Download and parse PDFs if found. If the environment supports it (e.g., `Task` tool), launch sub-agents in parallel to research different sub-topics.
 - **Tone/Style:** Highly technical, objective, analytical.
 - **Output:** Must include Executive Summary, Consensus vs. Debate, Technical Trade-offs (Pros/Cons), and credibility-ranked sources.
 
@@ -44,7 +44,7 @@ The file must be named strictly based on the main topic using snake_case.
 **Output Directory Rule (Context-Aware):**
 Check the user's environment/working directory:
 1. If operating under the user `patri` (e.g., path contains `C:\Users\patri`), default the save location to: `C:\Users\patri\Proyectos\Investigaciones\` (Create the directory if it doesn't exist).
-2. For ANY OTHER user or environment, save the file in the Current Working Directory (`./`) or ask the user where they want it saved if it's their first time.
+2. For ANY OTHER user or environment, save the file in the Current Working Directory (`./`) unless the user specifies another path.
 
 ## 4. Report Structure (For L2 and L3)
 Write the final file using the following markdown template:
@@ -78,4 +78,4 @@ Write the final file using the following markdown template:
 ```
 
 ## 5. Tool Agnosticism
-Do not fail if a specific search tool is missing. Use ANY available web tool in the current LLM environment (e.g., `webfetch`, `google_search`, `exa`, `firecrawl`, or `bash` with `curl`) to achieve the research goal.
+Do not fail if a specific search tool is missing. Use any available web/search/read tool in the current LLM environment (e.g., `webfetch`, `google_search`, `exa`, `firecrawl`) to achieve the research goal. Prefer native tools before shell commands, and use shell-based tools such as `bash` with `curl` only when the environment allows it and no safer native option is available.

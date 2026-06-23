@@ -1,36 +1,80 @@
 # Deep Research Skill
 
-## Descripción General
-La skill **Deep Research** está diseñada para elevar la capacidad del agente OpenCode de un simple asistente de respuestas rápidas a un **Analista de Investigación Arquitectónica**. Evita las limitaciones de uso de plataformas comerciales al aprovechar las herramientas locales y nativas del sistema, realizando búsquedas paralelas exhaustivas y análisis críticos de tecnologías, librerías y patrones de diseño.
+## Overview
 
-## Palabras Clave de Activación (Triggers)
-El agente cargará esta skill automáticamente cuando detecte en el prompt del usuario frases como:
-- *"deep research"*
-- *"investiga a fondo"*
-- *"evaluación técnica de"*
+The **Deep Research** skill turns an agent into an adaptive research assistant that can produce structured Markdown reports from multiple sources. It supports three research depth levels so the same skill can handle basic school-style summaries, university/professional reports, and exhaustive academic or technical deep dives.
 
-## Flujo de Trabajo (Workflow)
+## Activation Triggers
 
-1. **Desglose Estructural**: El agente no busca la pregunta literal, sino que desglosa el problema en múltiples sub-consultas arquitectónicas.
-2. **Recolección en Paralelo**:
-   - **Páginas Web**: Usa la herramienta `webfetch` intensivamente.
-   - **Documentación Oficial**: Usa la integración nativa `context7` para consultar librerías y frameworks actualizados.
-   - **Archivos Binarios (PDFs)**: Descarga PDFs a la carpeta temporal de OpenCode (`~AppData/Local/Temp/opencode`) y extrae su texto usando la herramienta nativa `read`.
-   - **Delegación**: Para investigaciones masivas, lanza el agente secundario `researcher` en segundo plano.
-3. **Análisis Crítico**: **REGLA ESTRICTA**. No se permite entregar información puramente descriptiva. Todo reporte debe analizar las ventajas y desventajas (Trade-offs).
-4. **Volcado a Archivo**: Para no saturar la interfaz de chat, el resultado completo se guarda estructurado en disco.
+Use this skill when the user asks for:
 
-## Contrato de Salida (Output Contract)
+- "deep research"
+- "investiga a fondo"
+- "evaluación técnica de"
+- research, investigation, comparison, or technical evaluation
 
-A menos que el usuario especifique otra ruta en el momento, el agente volcará todo el reporte de investigación en el archivo:
-`C:\Users\patri\OneDrive\Desktop\demo\respuesta.txt`
+## Depth Levels
 
-El documento generado siempre tendrá la siguiente estructura Markdown:
+### Level 1 (Low) - Basic / Educational
 
-1. **Resumen Ejecutivo**: 1-2 párrafos con el "TL;DR" técnico.
-2. **Fuentes Consultadas**: Lista de enlaces útiles y documentos (PDFs) leídos.
-3. **Evaluación Técnica / Trade-offs**: Análisis honesto de Pros y Contras.
-4. **Conclusión / Recomendación Arquitectónica**: La postura del agente sobre qué camino tomar, basada en los hallazgos.
+- Best for school homework, basic explanations, and general knowledge.
+- Uses 1 to 2 quick searches.
+- Produces a short, didactic report with simple language and 1-2 basic sources.
+
+### Level 2 (Medium) - University / Professional
+
+- Best for university reports, work reports, and structured technical narratives.
+- Uses 3 to 5 targeted searches across different angles.
+- Produces a formal report with a table of contents, inline citations, and a clear conclusion.
+
+### Level 3 (High) - Academic / Deep Dive
+
+- Best for complex research, architectural decisions, exhaustive comparisons, and academic-level analysis.
+- Uses broad exploration plus deeper targeted research across 10+ sources when possible.
+- Produces a detailed report with citations, consensus vs. debate, technical trade-offs, and source credibility notes.
+
+## Workflow
+
+1. **Triage the request**: Identify whether the request fits Level 1, 2, or 3. Recommend a better level when appropriate, but respect the user's final choice.
+2. **Plan the research**: Break the topic into sub-questions or angles according to the selected level.
+3. **Collect sources**: Use available search and fetch tools in the current agent environment. Prefer native web/search/read tools before shell commands.
+4. **Cross-check findings**: Avoid relying on a single source for important claims. Flag uncertainty when evidence is weak.
+5. **Write the report**: Save the complete output to a Markdown file instead of dumping the long report into chat.
+6. **Notify the user**: Reply with the file path and a short summary.
+
+## Output Contract
+
+The final report must be written to a Markdown file.
+
+### File Naming
+
+Use the main topic in `snake_case`:
+
+- "One Piece" -> `one_piece.md`
+- "Sistema Solar" -> `sistema_solar.md`
+- "Rust vs Go" -> `rust_vs_go.md`
+
+### Output Directory
+
+- On Patri's machine (`C:\Users\patri`), save reports to:
+  `C:\Users\patri\Proyectos\Investigaciones\`
+- In other environments, save reports to the current working directory unless the user provides a path.
+
+## Report Structure
+
+Level 2 and Level 3 reports should use this structure. Match the user's requested language for report headings when appropriate:
+
+1. **Executive Summary**
+2. **Key Findings / Detailed Analysis**
+3. **Consensus vs. Debate** (Level 3)
+4. **Technical Evaluation / Trade-offs**
+5. **Conclusion / Recommendation**
+6. **Sources Consulted** with credibility notes
+
+## Portability
+
+This skill is tool-agnostic. It can run in OpenCode, Claude Code, Hermes, Antigravity, or similar agent environments as long as the agent has some way to search, fetch, read, and write files.
 
 ---
-*Autor: OpenCode | Versión: 1.0 | Licencia: MIT*
+
+Author: OpenCode | Version: 2.0 | License: MIT
