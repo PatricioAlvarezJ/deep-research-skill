@@ -23,7 +23,7 @@ El agente cargará esta skill automáticamente cuando detecte en el prompt del u
 ## Contrato de Salida (Output Contract)
 
 A menos que el usuario especifique otra ruta en el momento, el agente volcará todo el reporte de investigación en el archivo:
-`C:\Users\patri\OneDrive\Desktop\demo\respuesta.txt`
+`---------------------`
 
 El documento generado siempre tendrá la siguiente estructura Markdown:
 
